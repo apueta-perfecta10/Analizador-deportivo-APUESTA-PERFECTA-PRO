@@ -92,6 +92,20 @@ button{cursor:pointer;width:100%;border:0;border-radius:12px;padding:14px;backgr
 .escudos-partido{display:flex;align-items:center;justify-content:center;gap:18px;margin:14px 0;text-align:center}.escudo-equipo{display:flex;flex-direction:column;align-items:center;gap:7px;max-width:42%;font-size:12px}.escudo-equipo img{width:58px;height:58px;object-fit:contain;filter:drop-shadow(0 3px 5px #0008)}.escudos-vs{color:var(--green);font-weight:900;font-size:14px}
 .proximo-escudos{display:flex;align-items:center;justify-content:center;gap:12px;margin:12px 0}.proximo-escudos img{width:38px;height:38px;object-fit:contain}.proximo-escudos strong{font-size:12px}
 @media(max-width:560px){body{padding:8px 9px 88px}.team-grid{grid-template-columns:1fr}.card{padding:13px}h1{font-size:21px}.shooter-chart-row{grid-template-columns:82px 1fr 25px}.shooter-name{font-size:12px}.nav-btn{font-size:9px;min-width:62px}.live-score{font-size:12px}}
+
+.auth-card{border-color:#10d99a66;background:linear-gradient(145deg,#10283a,#0b1929)}
+.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.auth-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.auth-secondary{background:#20364d;color:var(--text);box-shadow:none;border:1px solid var(--border)}
+.auth-message{font-size:12px;line-height:1.5;margin:8px 0;color:var(--muted)}
+.account-summary{display:none;background:#071525;border:1px solid var(--border);padding:12px;border-radius:11px}
+.account-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.plan-pill{display:inline-block;border-radius:20px;padding:6px 10px;font-size:11px;font-weight:900;background:#10d99a22;color:var(--green);border:1px solid #10d99a66}
+.plan-pill.premium{background:#fbbf2422;color:#fbbf24;border-color:#fbbf2466}
+.usage-track{height:8px;background:#263b53;border-radius:10px;overflow:hidden;margin-top:9px}
+.usage-fill{height:100%;background:linear-gradient(90deg,#059669,#10d99a);border-radius:10px}
+@media(max-width:560px){.auth-grid{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -101,6 +115,33 @@ button{cursor:pointer;width:100%;border:0;border-radius:12px;padding:14px;backgr
  <div class="subtitle">SISTEMA DE ANÁLISIS DEPORTIVO</div>
  <div class="status" id="apiStatus">● CONEXIÓN AUTOMÁTICA SPORTAPI</div>
 </header>
+
+<section class="card auth-card" id="authPanel">
+ <div id="authForms">
+  <h2 class="section-title" id="authTitle">🔐 ACCESO A TU CUENTA</h2>
+  <p class="note" id="authDescription">Crea tu cuenta gratis o inicia sesión para analizar partidos y consultar tu límite diario.</p>
+  <form id="authForm" onsubmit="enviarAutenticacion(event)">
+   <label for="authEmail">Correo electrónico</label>
+   <input id="authEmail" type="email" autocomplete="email" maxlength="254" placeholder="tucorreo@ejemplo.com" required>
+   <label for="authPassword">Contraseña (mínimo 8 caracteres)</label>
+   <input id="authPassword" type="password" autocomplete="current-password" minlength="8" maxlength="128" placeholder="Tu contraseña" required>
+   <button id="authSubmit" type="submit">INICIAR SESIÓN</button>
+  </form>
+  <div class="auth-actions">
+   <button type="button" class="auth-secondary small-btn" id="authToggle" onclick="alternarModoAuth()">CREAR CUENTA</button>
+   <button type="button" class="auth-secondary small-btn" onclick="consultarCuenta()">ACTUALIZAR</button>
+  </div>
+  <p class="auth-message" id="authMessage" role="status"></p>
+ </div>
+ <div class="account-summary" id="accountSummary">
+  <div class="account-top"><div><b id="accountEmail">Cuenta</b><div class="note">Tu cuenta está activa</div></div><span class="plan-pill" id="accountPlan">GRATIS</span></div>
+  <div class="divider"></div>
+  <div class="account-top"><span class="note">Análisis utilizados hoy</span><b id="accountUsage">0 / 2</b></div>
+  <div class="usage-track"><div class="usage-fill" id="usageFill" style="width:0%"></div></div>
+  <p class="auth-message" id="usageMessage">Tienes análisis disponibles hoy.</p>
+  <button type="button" class="auth-secondary small-btn" onclick="cerrarSesion()">CERRAR SESIÓN</button>
+ </div>
+</section>
 
 <section class="page active" id="page-inicio">
  <h2 class="page-heading">🏠 INICIO</h2>
@@ -178,7 +219,7 @@ button{cursor:pointer;width:100%;border:0;border-radius:12px;padding:14px;backgr
 <section class="page" id="page-ajustes">
  <h2 class="page-heading">⚙️ AJUSTES</h2>
  <div class="card"><h2 class="section-title">ESTADO DE CONEXIÓN</h2><p id="estadoAjustes" class="note">Comprobando conexión con el servidor...</p><button onclick="comprobarServidor()">COMPROBAR SERVIDOR</button></div>
- <div class="card"><h2 class="section-title">INFORMACIÓN</h2><p class="note">APUESTA PERFECTA PRO<br>Backend esperado: versión 0.4.5<br>Fuente de datos: SportAPI<br>Los datos dependen de la cobertura de cada competición.</p><a class="telegram" href="https://t.me/apuestaperecta2" target="_blank" rel="noopener">✈️ UNIRME AL CANAL DE TELEGRAM</a></div>
+ <div class="card"><h2 class="section-title">INFORMACIÓN</h2><p class="note">APUESTA PERFECTA PRO<br>Backend esperado: versión 0.5.0<br>Fuente de datos: SportAPI<br>Los datos dependen de la cobertura de cada competición.</p><a class="telegram" href="https://t.me/apuestaperecta2" target="_blank" rel="noopener">✈️ UNIRME AL CANAL DE TELEGRAM</a></div>
 </section>
 
 <footer>APUESTA PERFECTA PRO · ANÁLISIS ESTADÍSTICO DEPORTIVO<br>Las probabilidades son estimaciones matemáticas, no garantías.</footer>
@@ -198,6 +239,93 @@ button{cursor:pointer;width:100%;border:0;border-radius:12px;padding:14px;backgr
 const API="";
 let partidosDisponibles=[],partidoSeleccionado=null,ultimoAnalisisHTML="",liveTimer=null,contadorSeleccion=2;
 let mapaEscudos={};
+let usuarioActual=null;
+let modoAuth="login";
+
+function actualizarPanelCuenta(usuario){
+ usuarioActual=usuario||null;
+ const forms=document.getElementById("authForms");
+ const summary=document.getElementById("accountSummary");
+ if(!usuarioActual){
+  forms.style.display="block";summary.style.display="none";
+  return;
+ }
+ forms.style.display="none";summary.style.display="block";
+ const plan=usuarioActual.plan==="premium"?"premium":"free";
+ const limite=Number(usuarioActual.daily_limit??(plan==="premium"?15:2));
+ const usados=Number(usuarioActual.analyses_used??0);
+ const restantes=Number(usuarioActual.analyses_remaining??Math.max(0,limite-usados));
+ document.getElementById("accountEmail").textContent=usuarioActual.email||"Cuenta";
+ const badge=document.getElementById("accountPlan");
+ badge.textContent=plan==="premium"?"PREMIUM":"GRATIS";
+ badge.className="plan-pill"+(plan==="premium"?" premium":"");
+ document.getElementById("accountUsage").textContent=usados+" / "+limite;
+ document.getElementById("usageFill").style.width=Math.min(100,limite?usados/limite*100:0)+"%";
+ document.getElementById("usageMessage").textContent=restantes>0?"Te quedan "+restantes+" análisis disponibles hoy. El contador se reinicia a medianoche de Colombia.":"Has utilizado todos tus análisis de hoy. El contador se reinicia a medianoche de Colombia.";
+}
+
+async function consultarCuenta(){
+ const mensaje=document.getElementById("authMessage");
+ try{
+  const r=await fetchConTiempo(API+"/api/auth/me",{credentials:"same-origin"},12000);
+  const d=await r.json();
+  if(!r.ok){actualizarPanelCuenta(null);if(r.status!==401)throw new Error(d.detail||"No se pudo consultar la cuenta.");return null;}
+  actualizarPanelCuenta(d.user);return d.user;
+ }catch(e){
+  if(mensaje)mensaje.textContent=e.message;
+  return null;
+ }
+}
+
+function alternarModoAuth(){
+ modoAuth=modoAuth==="login"?"register":"login";
+ document.getElementById("authTitle").textContent=modoAuth==="login"?"🔐 ACCESO A TU CUENTA":"📝 CREAR CUENTA GRATIS";
+ document.getElementById("authDescription").textContent=modoAuth==="login"?"Inicia sesión para consultar tu plan y analizar partidos.":"Regístrate gratis. Tu cuenta incluye 2 análisis diarios.";
+ document.getElementById("authSubmit").textContent=modoAuth==="login"?"INICIAR SESIÓN":"CREAR CUENTA";
+ document.getElementById("authToggle").textContent=modoAuth==="login"?"CREAR CUENTA":"YA TENGO CUENTA";
+ document.getElementById("authPassword").autocomplete=modoAuth==="login"?"current-password":"new-password";
+ document.getElementById("authMessage").textContent="";
+}
+
+async function enviarAutenticacion(event){
+ event.preventDefault();
+ const boton=document.getElementById("authSubmit"),mensaje=document.getElementById("authMessage");
+ const email=document.getElementById("authEmail").value.trim();
+ const password=document.getElementById("authPassword").value;
+ if(password.length<8){mensaje.textContent="La contraseña debe tener al menos 8 caracteres.";return;}
+ boton.disabled=true;boton.textContent="CONECTANDO...";mensaje.textContent="";
+ try{
+  const endpoint=modoAuth==="login"?"/api/auth/login":"/api/auth/register";
+  const r=await fetchConTiempo(API+endpoint,{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({email,password})},15000);
+  let d={};try{d=await r.json();}catch{}
+  if(!r.ok)throw new Error(d.detail||"No se pudo completar el acceso.");
+  document.getElementById("authPassword").value="";
+  actualizarPanelCuenta(d.user);
+  mensaje.textContent=d.message||"Acceso correcto.";
+ }catch(e){mensaje.textContent=e.message;}
+ finally{boton.disabled=false;boton.textContent=modoAuth==="login"?"INICIAR SESIÓN":"CREAR CUENTA";}
+}
+
+async function cerrarSesion(){
+ try{
+  await fetchConTiempo(API+"/api/auth/logout",{method:"POST",credentials:"same-origin"},12000);
+ }catch(e){}
+ actualizarPanelCuenta(null);
+ document.getElementById("authMessage").textContent="Sesión cerrada.";
+ modoAuth="login";
+ document.getElementById("authTitle").textContent="🔐 ACCESO A TU CUENTA";
+ document.getElementById("authSubmit").textContent="INICIAR SESIÓN";
+ document.getElementById("authToggle").textContent="CREAR CUENTA";
+}
+
+function actualizarUsoDesdeAnalisis(uso){
+ if(!uso)return;
+ actualizarPanelCuenta({
+  ...(usuarioActual||{}),plan:uso.plan,
+  daily_limit:uso.daily_limit,analyses_used:uso.analyses_used,
+  analyses_remaining:uso.analyses_remaining,date:uso.date
+ });
+}
 
 function escapar(valor){return String(valor??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function crearSlug(nombre){return nombre.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
@@ -564,6 +692,15 @@ function bloqueEstadisticasReales(d){
 async function analizar(){
  const b=document.getElementById("btnAnalizar"),out=document.getElementById("resultado");
  const nl=document.getElementById("local").value.trim(),nv=document.getElementById("visitante").value.trim();
+ if(!usuarioActual){
+  out.classList.add("show");out.innerHTML='<div class="warning">🔐 Para analizar partidos, primero crea una cuenta o inicia sesión en el panel de acceso.</div>';
+  document.getElementById("authPanel").scrollIntoView({behavior:"smooth",block:"center"});
+  return;
+ }
+ if(Number(usuarioActual.analyses_remaining??0)<=0){
+  out.classList.add("show");out.innerHTML='<div class="warning">Has alcanzado el límite diario de tu plan. Tus análisis se renovarán a medianoche de Colombia.</div>';
+  return;
+ }
  const cl=numero(document.getElementById("cornL").value),cv=numero(document.getElementById("cornV").value);
  out.classList.add("show");
  if(!nl||!nv){out.innerHTML='<div class="error">Selecciona los dos equipos.</div>';return;}
@@ -602,12 +739,16 @@ async function analizar(){
   };
   const r=await fetch(API+"/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
   const d=await r.json();if(!r.ok)throw new Error(d.detail||"Error al realizar análisis.");
+  actualizarUsoDesdeAnalisis(d.usage);
   const eg=d.expected_goals||{},p=d.probabilities||{},c=d.corners||{},ca=d.cards||{},s=d.shots_on_target||{},evv=d.ev||{};
   const pct=x=>{const n=numero(x);return n===null?null:(n<=1?n*100:n);};
   const stat=(t,v)=>`<div class="stat"><small>${escapar(t)}</small><strong>${escapar(v)}</strong></div>`;
   out.innerHTML=`<h2 class="section-title">🏆 RESULTADO DEL ANÁLISIS</h2><div class="match-title">${escapar(nl)} vs ${escapar(nv)}</div>${bloqueEscudosPartido(nl,nv)}<div class="match-sub">APUESTA PERFECTA PRO · ANÁLISIS AUTOMÁTICO</div><div class="divider"></div><h2 class="section-title">⚽ GOLES ESPERADOS</h2><div class="stat-grid">${stat("Goles esperados local",mostrar(eg.home,2))}${stat("Goles esperados visitante",mostrar(eg.away,2))}</div><div class="divider"></div><h2 class="section-title">🎯 MARCADOR MÁS PROBABLE</h2><div class="score">${escapar(d.predicted_score||"Sin dato")}</div><div class="divider"></div><h2 class="section-title">📊 PROBABILIDADES 1X2</h2>${barra("Victoria "+nl,pct(p.home_win))}${barra("Empate",pct(p.draw))}${barra("Victoria "+nv,pct(p.away_win))}<div class="divider"></div><h2 class="section-title">⚽ MERCADOS DE GOLES</h2>${barra("Más de 0.5 goles",pct(p.over_0_5))}${barra("Más de 1.5 goles",pct(p.over_1_5))}${barra("Más de 2.5 goles",pct(p.over_2_5))}${barra("Más de 3.5 goles",pct(p.over_3_5))}${barra("Ambos equipos marcan",pct(p.btts))}<div class="divider"></div><h2 class="section-title">📐 ESTADÍSTICAS PROYECTADAS</h2><div class="team-stats"><div><b>LOCAL</b><br>Córners: ${mostrar(c.home,2)}<br>Tarjetas: ${mostrar(ca.home,2)}<br>Tiros a puerta: ${mostrar(s.home,2)}</div><div><b>VISITANTE</b><br>Córners: ${mostrar(c.away,2)}<br>Tarjetas: ${mostrar(ca.away,2)}<br>Tiros a puerta: ${mostrar(s.away,2)}</div></div><div class="stat-grid">${stat("Córners totales",mostrar(c.total,2))}${stat("Tarjetas totales",mostrar(ca.total,2))}${stat("Tiros a puerta totales",mostrar(s.total,2))}</div><div class="divider"></div><h2 class="section-title">💰 ANÁLISIS DE VALOR (EV)</h2><div class="stat-grid">${stat("EV Más de 2.5",mostrar(evv.over_2_5,3))}${stat("EV Ambos marcan",mostrar(evv.btts,3))}</div><div class="divider"></div><h2 class="section-title">📚 PROMEDIOS DE LOS ÚLTIMOS 12 PARTIDOS</h2>${bloqueEquipo(nl,aL)}<div class="divider"></div>${bloqueEquipo(nv,aV)}${remHTML}<div class="divider"></div>${reales}<div class="divider"></div><div class="warning">${escapar(d.note||"Las probabilidades son estimaciones estadísticas y no garantizan resultados.")}</div>`;
   ultimoAnalisisHTML=out.innerHTML;
- }catch(e){out.innerHTML=`<div class="error"><b>⚠️ ERROR EN EL ANÁLISIS</b><br><br>${escapar(e.message)}</div>`;}
+ }catch(e){
+  out.innerHTML=`<div class="error"><b>⚠️ ERROR EN EL ANÁLISIS</b><br><br>${escapar(e.message)}</div>`;
+  if(String(e.message).includes("límite")||String(e.message).includes("sesión")||String(e.message).includes("Inicia sesión"))await consultarCuenta();
+ }
  finally{b.disabled=false;b.textContent="📊 ANALIZAR PARTIDO AUTOMÁTICAMENTE";}
 }
 
@@ -681,6 +822,7 @@ document.getElementById("visitante").addEventListener("change",()=>{
 document.getElementById("ligaJugadores").addEventListener("change",e=>cargarEquiposJugadores(e.target.value));
 
 document.addEventListener("DOMContentLoaded",()=>{
+ consultarCuenta();
  cargarLigas();
  cargarLigasJugadores();
  cargarEnVivo();
